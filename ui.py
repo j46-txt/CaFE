@@ -780,7 +780,7 @@ async def build_ui():
                             if (mode === 'pomodoro') {
                                 bodyText = (lang === 'pt') ? "Pausa iniciada" : "Break started";
                             } else if (mode === 'break') {
-                                bodyText = (lang === 'pt') ? "Foco iniciado" : "Focus started";
+                                bodyText = (lang === 'pt') ? "Pausa encerrada" : "Break ended";
                             }
 
                             if (bodyText) {
