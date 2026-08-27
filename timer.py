@@ -186,7 +186,7 @@ class FocusTimer:
                         self._clear_session_state()
                         self.state.mode = 'pomodoro'
                         self._reset()
-                        self.start()  # Auto-starts next Focus timer
+                        self.on_tick()  # Pauses and updates UI instead of auto-starting next focus timer
                     return
             elif self.state.mode == 'stopwatch':
                 self.state.seconds_elapsed += delta
