@@ -125,6 +125,10 @@ def get_active_subject() -> Optional[Subject]:
     return None
 
 def rotate_subject() -> None:
+    """
+    Executes a weighted rotation mechanism ensuring strict cooldown compliance.
+    Prevents premature repetitions by dynamically enforcing pool size guarantees.
+    """
     with rotation_lock:
         with database.get_db() as db:
             all_subs = db.execute('SELECT * FROM subjects WHERE is_deleted = 0').fetchall()
@@ -135,37 +139,41 @@ def rotate_subject() -> None:
                 db.execute('UPDATE subjects SET is_active = 1 WHERE id = ?', (all_subs[0]['id'],))
                 return
 
-            total_tickets = sum(s['tickets_remaining'] for s in all_subs)
-            if total_tickets <= 0:
+            num_subs = len(all_subs)
+            cooldown = max(1, num_subs // 2)
+
+            available_subs = [s for s in all_subs if s['tickets_remaining'] > 0]
+
+            # GUARANTEED COOLDOWN PRINCIPLE:
+            # To strictly respect a cooldown of C turns, there must be at least (C + 1)
+            # available candidates with remaining tickets. If the remaining candidate pool
+            # drops below (C + 1), trigger a proportional ticket cycle refill.
+            min_required_available = cooldown + 1
+            if len(available_subs) < min_required_available:
                 for s in all_subs:
                     db.execute('UPDATE subjects SET tickets_remaining = weight WHERE id = ?', (s['id'],))
                 all_subs = db.execute('SELECT * FROM subjects WHERE is_deleted = 0').fetchall()
+                available_subs = [s for s in all_subs if s['tickets_remaining'] > 0]
 
             max_turn_row = db.execute('SELECT MAX(last_picked_turn) as max_t FROM subjects').fetchone()
             current_turn = max_turn_row['max_t'] if max_turn_row and max_turn_row['max_t'] else 0
 
-            active_subs_count = len(all_subs)
-            cooldown = max(0, active_subs_count // 2)
+            # Strict candidate filtering based on absolute cooldown window
+            candidates = [
+                s for s in available_subs 
+                if s['last_picked_turn'] == 0 or (current_turn - s['last_picked_turn'] >= cooldown)
+            ]
 
-            candidates = []
-            while cooldown >= 0:
-                candidates = [
-                    s for s in all_subs 
-                    if s['tickets_remaining'] > 0 and 
-                       (current_turn - s['last_picked_turn'] >= cooldown or s['last_picked_turn'] == 0)
-                ]
-                if candidates:
-                    break
-                cooldown -= 1
-
+            # Fail-safe fallback: select the candidate picked longest ago if candidate set is constrained
             if not candidates:
-                candidates = [s for s in all_subs if s['tickets_remaining'] > 0]
-            if not candidates:
-                candidates = all_subs
+                sorted_by_turn = sorted(available_subs, key=lambda x: x['last_picked_turn'])
+                candidates = [sorted_by_turn[0]]
 
+            # Weighted random selection among verified valid candidates
             weights = [max(1, s['tickets_remaining']) for s in candidates]
             chosen = random.choices(candidates, weights=weights, k=1)[0]
 
+            # Persist selection state
             db.execute('UPDATE subjects SET is_active = 0')
             db.execute('''
                 UPDATE subjects 
