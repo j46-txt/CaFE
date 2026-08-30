@@ -61,7 +61,7 @@ TRANSLATIONS = {
         'help_desc': """
             <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important; display: flex; flex-direction: column; gap: 10px;">
                 <p class="m-0">This system utilizes integrated countdown and count-up timers as the mechanism to support focus while tracking data.</p>
-                <p class="m-0">Every session automatically commits data logs including the calendar date, study duration, suggestion studied and starting and ending timestamps into the history log.</p>
+                <p class="m-0">Every session automatically commits data logs including the calendar date, focus duration, suggestion and starting and ending timestamps into the history log.</p>
                 <p class="m-0">The Pace metric displays your weekly average focus time calculated over a rolling 14-day window.</p>
                 <p class="m-0">You can define a pool of specific suggestions with assigned probability weights; the engine triggers a weighted selection loop to generate a single daily suggestion which alters every new day.</p>
                 <p class="m-0">To safeguard late-night sessions from abrupt changes, this rotation occurs exclusively upon your first application launch of a fresh calendar day.</p>
@@ -73,7 +73,7 @@ TRANSLATIONS = {
         'log_weekly_blueprint': "Weekly Activity Blueprint:",
         'log_no_sessions': "[No sessions recorded yet]",
         'log_col_day': "Day (Date | Weekday)",
-        'log_col_sub': "Suggestion Studied",
+        'log_col_sub': "Suggestion",
         'log_col_time': "Time",
         'log_close': "Close Log",
         'main_weekly_goal': "Weekly Goal",
@@ -127,7 +127,7 @@ TRANSLATIONS = {
         'help_desc': """
             <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important; display: flex; flex-direction: column; gap: 10px;">
                 <p class="m-0">Este sistema utiliza cronômetros integrados de contagem regressiva (Pomodoro) e contagem progressiva (Cronômetro) como mecanismo para impulsionar o foco e registrar dados de estudo.</p>
-                <p class="m-0">Cada sessão registra e consolida automaticamente no banco de dados local a data, a duração real do foco, a sugestão estudada e os horários exatos de início e término.</p>
+                <p class="m-0">Cada sessão registra e consolida automaticamente no banco de dados local a data, a duração real do foco, a sugestão e os horários exatos de início e término.</p>
                 <p class="m-0">A métrica de Ritmo representa a sua média semanal de horas de foco, calculada com base nos últimos 14 dias.</p>
                 <p class="m-0">Você pode cadastrar uma lista de sugestões com pesos de probabilidade específicos; o motor de sorteio utiliza um loop baseado em bilhetes para definir dinamicamente a sugestão da vez.</p>
                 <p class="m-0">Para proteger sessões de estudo noturnas de interrupções bruscas de rotação, o rodízio automático diário ocorre apenas quando o app é aberto pela primeira vez em um novo dia do calendário.</p>
@@ -139,7 +139,7 @@ TRANSLATIONS = {
         'log_weekly_blueprint': "Atividade Semanal (Gráfico):",
         'log_no_sessions': "[Nenhuma sessão registrada ainda]",
         'log_col_day': "Dia (Data | Semana)",
-        'log_col_sub': "Sugestão Estudada",
+        'log_col_sub': "Sugestão",
         'log_col_time': "Duração",
         'log_close': "Fechar Registro",
         'main_weekly_goal': "Meta Semanal",
