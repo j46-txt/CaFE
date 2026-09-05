@@ -59,12 +59,13 @@ TRANSLATIONS = {
         'help_title': "Information",
         'help_subtitle': "Consistency and Focus Engine",
         'help_desc': """
-            <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important; display: flex; flex-direction: column; gap: 10px;">
-                <p class="m-0">This system utilizes integrated countdown and count-up timers as the mechanism to support focus while tracking data.</p>
-                <p class="m-0">Every session automatically commits data logs including the calendar date, focus duration, suggestion and starting and ending timestamps into the history log.</p>
-                <p class="m-0">The Pace metric displays your weekly average focus time calculated over a rolling 14-day window.</p>
-                <p class="m-0">You can define a pool of specific suggestions with assigned probability weights; the engine triggers a weighted selection loop to generate a single daily suggestion which alters every new day.</p>
-                <p class="m-0">To safeguard late-night sessions from abrupt changes, this rotation occurs exclusively upon your first application launch of a fresh calendar day.</p>
+            <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important;">
+                <ul class="m-0 pl-4 space-y-2 style-disc">
+                    <li>Use the integrated countdown and count-up timers to focus while tracking data.</li>
+                    <li>The Pace metric displays your weekly average focus time calculated over a rolling 14-day window.</li>
+                    <li>Define a pool of suggestions and assign probability weights so the engine can run a weighted selection loop to generate the next entry.</li>
+                    <li>To safeguard late-night sessions from abrupt changes, the daily rotation occurs exclusively upon your first application launch of a fresh calendar day.</li>
+                </ul>
             </div>
         """,
         'help_close': "Close Info",
@@ -125,12 +126,13 @@ TRANSLATIONS = {
         'help_title': "Informações",
         'help_subtitle': "Consistency and Focus Engine",
         'help_desc': """
-            <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important; display: flex; flex-direction: column; gap: 10px;">
-                <p class="m-0">Este sistema utiliza cronômetros integrados de contagem regressiva (Pomodoro) e contagem progressiva (Cronômetro) como mecanismo para impulsionar o foco e registrar dados de estudo.</p>
-                <p class="m-0">Cada sessão registra e consolida automaticamente no banco de dados local a data, a duração real do foco, a sugestão e os horários exatos de início e término.</p>
-                <p class="m-0">A métrica de Ritmo representa a sua média semanal de horas de foco, calculada com base nos últimos 14 dias.</p>
-                <p class="m-0">Você pode cadastrar uma lista de sugestões com pesos de probabilidade específicos; o motor de sorteio utiliza um loop baseado em bilhetes para definir dinamicamente a sugestão da vez.</p>
-                <p class="m-0">Para proteger sessões de estudo noturnas de interrupções bruscas de rotação, o rodízio automático diário ocorre apenas quando o app é aberto pela primeira vez em um novo dia do calendário.</p>
+            <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important;">
+                <ul class="m-0 pl-4 space-y-2 style-disc">
+                    <li>Use os temporizadores integrados de contagem regressiva (pomodoro) e contagem progressiva (cronômetro) para focar enquanto registra dados.</li>
+                    <li>A métrica de Ritmo exibe a sua média semanal de tempo de foco, calculada sobre uma janela móvel dos últimos 14 dias.</li>
+                    <li>Cadastre uma lista de sugestões e atribua pesos de probabilidade para que o motor execute o loop de seleção ponderada ao gerar a próxima entrada.</li>
+                    <li>Para proteger sessões noturnas de alterações bruscas, o rodízio diário ocorre exclusivamente na primeira abertura do aplicativo em um novo dia do calendário.</li>
+                </ul>
             </div>
         """,
         'help_close': "Fechar Informações",
