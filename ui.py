@@ -61,10 +61,10 @@ TRANSLATIONS = {
         'help_desc': """
             <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important;">
                 <ul class="m-0 pl-4 space-y-2 style-disc">
-                    <li>Use the integrated countdown and count-up timers to focus while tracking data.</li>
+                    <li>Use the integrated countdown (pomodoro) or count-up (stopwatch) timers to focus while tracking data.</li>
                     <li>The Pace metric displays your weekly average focus time calculated over a rolling 14-day window.</li>
-                    <li>Define a pool of suggestions and assign probability weights so the engine can run a weighted selection loop to generate the next entry.</li>
-                    <li>To safeguard late-night sessions from abrupt changes, the daily rotation occurs exclusively upon your first application launch of a fresh calendar day.</li>
+                    <li>Define a list of suggestions with weights; the engine performs a weighted random selection to pick the next suggestion while preventing immediate repetition.</li>
+                    <li>To safeguard late-night sessions from interruptions, the daily rotation occurs exclusively upon your first application launch of a fresh calendar day.</li>
                 </ul>
             </div>
         """,
@@ -128,10 +128,10 @@ TRANSLATIONS = {
         'help_desc': """
             <div class="text-xs frappe-dark mb-4 leading-relaxed" style="text-transform: none !important;">
                 <ul class="m-0 pl-4 space-y-2 style-disc">
-                    <li>Use os temporizadores integrados de contagem regressiva (pomodoro) e contagem progressiva (cronômetro) para focar enquanto registra dados.</li>
+                    <li>Use os temporizadores de contagem regressiva (pomodoro) ou contagem progressiva (cronômetro) para focar enquanto registra dados.</li>
                     <li>A métrica de Ritmo exibe a sua média semanal de tempo de foco, calculada sobre uma janela móvel dos últimos 14 dias.</li>
-                    <li>Cadastre uma lista de sugestões e atribua pesos de probabilidade para que o motor execute o loop de seleção ponderada ao gerar a próxima entrada.</li>
-                    <li>Para proteger sessões noturnas de alterações bruscas, o rodízio diário ocorre exclusivamente na primeira abertura do aplicativo em um novo dia do calendário.</li>
+                    <li>Cadastre uma lista de sugestões com pesos; o sistema faz um sorteio ponderado para definir a próxima sugestão e evita repetições seguidas.</li>
+                    <li>Para proteger sessões noturnas de interrupções, o rodízio diário ocorre somente na primeira abertura do aplicativo em um novo dia do calendário.</li>
                 </ul>
             </div>
         """,
