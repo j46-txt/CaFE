@@ -63,7 +63,7 @@ TRANSLATIONS = {
                 <ul class="m-0 pl-4 space-y-2 style-disc">
                     <li>Use the integrated countdown (pomodoro) or count-up (stopwatch) timers to focus while tracking data.</li>
                     <li>The Pace metric displays your weekly average focus time calculated over a rolling 14-day window.</li>
-                    <li>Define a list of suggestions with weights; the engine performs a weighted random selection to pick the next suggestion while preventing immediate repetition.</li>
+                    <li>Define a pool of suggestions with weights; the engine performs a weighted random selection to pick the next suggestion while preventing immediate repetition.</li>
                     <li>To safeguard late-night sessions from interruptions, the daily rotation occurs exclusively upon your first application launch of a fresh calendar day.</li>
                 </ul>
             </div>
