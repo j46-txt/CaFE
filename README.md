@@ -29,9 +29,7 @@ Motivation and consistency are supported by tracking a weekly goal alongside a d
 
 ## About
 
-This project is one of the tools I built for myself.
-
-Feel free to fork it or submit a pull request!
+This project is one of the tools I built for myself, feel free to fork it or submit a pull request.
 
 ---
 
