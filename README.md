@@ -8,17 +8,6 @@ Once configured, it algorithmically rotates user-defined suggestions (which are 
 
 Motivation and consistency are supported by tracking a weekly goal alongside a dashboard displaying a rolling "pace" metric (hours/week), total focused time, and days invested.
 
-## Features
-
-* Custom pomodoro timer with skippable breaks
-* Stopwatch timer mode
-* Suggestion management with custom probability weights
-* Two suggestion-rotation modes (daily automatic and manual session-based)
-* Visual progress bar for weekly goal
-* English and Brazilian Portuguese localization
-* CSV data export
-* Optional PostgreSQL cloud sync (see `.env.example`)
-
 ## Technology
 
 * Python 3.8+
